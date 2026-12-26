@@ -1,3 +1,4 @@
+from rag import ask_gemini
 import streamlit as st
 from pypdf import PdfReader
 import re
@@ -83,8 +84,10 @@ if uploaded:
         if question:
             relevant = search_db(question)
             if relevant:
+                answer = ask_gemini(question, relevant)
+                st.markdown("### Answer")
+                st.write(answer)
                 st.markdown("### Relevant information")
-                st.info("This starter version finds the most relevant text passages using keyword matching. It does not invent information.")
                 for item in relevant:
                     st.markdown(f"**Source: Page {item['page']}**")
                     st.write(item["text"])
